@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pokemon Vue Task</title>
+    <script src="https://unpkg.com/vue@3"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+    <h1>Pokémon Search</h1>
+    <input v-model="pokemonName" placeholder="Enter Pokémon name">
+    <button @click="getPokemon">Search</button>
+
+<div v-if="pokemon">
+        <h2>{{ pokemon.name }}</h2>
+        <img :src="pokemon.sprites.front_default" alt="pokemon image">
+        <p><b>Height:</b> {{ pokemon.height }}</p>
+        <p><b>Weight:</b> {{ pokemon.weight }}</p>
+        <p><b>Type:</b> {{ pokemon.types[0].type.name }}</p>
+    </div>
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>
